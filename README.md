@@ -26,7 +26,10 @@ que la optimización fue muy buena.![img.png](util/img.png)
 ![img.png](util/img2.png)
 
 El último pico que se ve hace parte de la acción de los hilos del código.
-Y eso muestra que tan optimo es, que para este ejemplo podemos ver que es bastante optimo entre más hilos se usan,
+Y eso muestra que tan optimo es (aún viendo los hilos creados con Runtime), que para este ejemplo podemos ver que es bastante optimo entre más hilos se usan,
 sin embargo, para ello también aparece una fórmula
 
 ## Cuarto punto
+Para la fórmula, aunque en teoría entre más hilos allá, más eficiente es, no es totalmente cierto, ya que si bien ayuda
+no lo es todo, ya que pueden llegar sobrecargas, costos de sincronización, latencia, etc. Entonces al final, lo que hay que oensar
+realmente es que es lo más optimo para mi problema.
