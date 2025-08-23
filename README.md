@@ -16,4 +16,14 @@ sea ordenada.
 Se requiere modificar el método checkHost() de la clase HostBlackListsValidator para que lo haga de una manera más eficiente,
 para esto se requiere el uso de hilos para paralelizar la busqueda. 
 
-Se agrega la clase BlackListThread que pretende hacer una busqueda por las lista en un rango dado.
+Se agrega la clase BlackListThread que pretende hacer una busqueda por las listas en un rango dado. Posterior a ello se 
+implementa checkHost para poder dividir los hilos en segmentos definidos y se optimice la busqueda. 
+
+## Tercer punto 
+Para el tercer punto se puede considerar que, entre menos hilos, mayor es el tiempo de busqueda y de ejecución, por ejemplo
+para un hilo la busqueda duró alrededor de 5 minutos, pero si ponemos por ejemplo los 100 hilos del último ejemplo podemos ver
+que la optimización fue muy buena.![img.png](util/img.png)
+Y eso muestra que tan optimo es, que para este ejemplo podemos ver que es bastante optimo entre más hilos se usan,
+sin embargo, para ello también aparece una fórmula
+
+## Cuarto punto

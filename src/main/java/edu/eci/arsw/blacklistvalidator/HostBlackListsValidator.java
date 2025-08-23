@@ -34,20 +34,43 @@ public class HostBlackListsValidator {
         LinkedList<Integer> blackListOcurrences=new LinkedList<>();
         
         int ocurrencesCount=0;
-        
+
         HostBlacklistsDataSourceFacade skds=HostBlacklistsDataSourceFacade.getInstance();
-        
+
+        int totalBlackLists = skds.getRegisteredServersCount();
+
+        int range = totalBlackLists / N;
+        int remainder = totalBlackLists % N;
+
         int checkedListsCount=0;
-        
-        for (int i=0;i<skds.getRegisteredServersCount() && ocurrencesCount<BLACK_LIST_ALARM_COUNT;i++){
-            checkedListsCount++;
-            
-            if (skds.isInBlackListServer(i, ipaddress)){
-                
-                blackListOcurrences.add(i);
-                
-                ocurrencesCount++;
+
+        BlackListThread[] threads = new BlackListThread[N];
+
+        int start=0;
+
+        for (int i=0;i<N;i++){
+            int end = start + range;
+            if (i == N - 1){
+                end += remainder;
             }
+            checkedListsCount += end - start;
+            threads[i] = new BlackListThread(start, end, ipaddress, skds);
+            threads[i].start();
+            start = end;
+        }
+
+        try{
+            for (BlackListThread t : threads){
+                t.join();
+            }
+        }catch (InterruptedException e){
+            e.printStackTrace();
+        }
+
+        for (BlackListThread t : threads){
+            ocurrencesCount += t.getOccurrences();
+            List<Integer> foundLists = t.getBlackListsFound();
+            blackListOcurrences.addAll(foundLists);
         }
         
         if (ocurrencesCount>=BLACK_LIST_ALARM_COUNT){
