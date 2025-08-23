@@ -31,5 +31,5 @@ sin embargo, para ello también aparece una fórmula
 
 ## Cuarto punto
 Para la fórmula, aunque en teoría entre más hilos allá, más eficiente es, no es totalmente cierto, ya que si bien ayuda
-no lo es todo, ya que pueden llegar sobrecargas, costos de sincronización, latencia, etc. Entonces al final, lo que hay que oensar
+no lo es todo, ya que pueden llegar sobrecargas, costos de sincronización, latencia, etc. Entonces al final, lo que hay que pensar
 realmente es que es lo más optimo para mi problema.
