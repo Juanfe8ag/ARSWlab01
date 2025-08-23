@@ -23,6 +23,8 @@ implementa checkHost para poder dividir los hilos en segmentos definidos y se op
 Para el tercer punto se puede considerar que, entre menos hilos, mayor es el tiempo de busqueda y de ejecución, por ejemplo
 para un hilo la busqueda duró alrededor de 5 minutos, pero si ponemos por ejemplo los 100 hilos del último ejemplo podemos ver
 que la optimización fue muy buena.![img.png](util/img.png)
+![img.png](util/img2.png)
+El último pico que se ve hace parte de la acción de los hilos del código.
 Y eso muestra que tan optimo es, que para este ejemplo podemos ver que es bastante optimo entre más hilos se usan,
 sin embargo, para ello también aparece una fórmula
 
